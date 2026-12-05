@@ -14,6 +14,8 @@ Are there general cases that each barcode can be sorted into?
 Actual colors don't matter, all that matters is the LENGTH
     - find the shortest length of the code that works and test it at every position,
       increasing the length whenever it fails
+
+*** Had to use Reddit for help on this one :(
 """
 
 def slot_ok(barcode, n, start):
@@ -27,6 +29,7 @@ def fewest_instructions(barcode):
     for n in range(1, len(barcode) + 1):
         if all(slot_ok(barcode, n, start) for start in range(n)) is True:
             return n
+    return len(barcode)
 
 # Answer to part 1
 total = 0
