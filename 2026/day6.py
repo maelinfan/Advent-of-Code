@@ -43,7 +43,7 @@ def bfs(graph, start):
 
 def find_center(graph):
     ecc = {node: max(bfs(graph, node).values()) for node in graph}
-    return min(ecc, key=ecc.get)
+    return min(ecc, key=lambda node: ecc[node])
 
 # Answer to part 2
 def find_light(graph, target, anchors):
